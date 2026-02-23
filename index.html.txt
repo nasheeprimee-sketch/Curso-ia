@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de Inteligencia Artificial - De Cero a Profesional</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+--primary:#6366f1;
+--secondary:#ec4899;
+--dark:#0f172a;
+--light:#f8fafc;
+--gradient:linear-gradient(135deg,#6366f1,#ec4899);
+}
+
+body{
+font-family: 'Segoe UI',sans-serif;
+background:var(--light);
+color:#1e293b;
+line-height:1.6;
+}
+
+section{padding:80px 20px;max-width:1100px;margin:auto;}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:var(--gradient);
+color:white;
+padding:40px 20px;
+}
+
+.hero h1{font-size:3rem;margin-bottom:20px;}
+.hero p{font-size:1.2rem;margin-bottom:30px;}
+
+.btn{
+background:white;
+color:var(--primary);
+padding:15px 35px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+display:inline-block;
+transition:.3s;
+}
+
+.btn:hover{transform:scale(1.05);}
+
+.countdown{
+margin-top:20px;
+font-size:1.5rem;
+font-weight:bold;
+}
+
+.section-title{text-align:center;margin-bottom:50px;font-size:2rem;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.video-container{
+position:relative;
+padding-bottom:56.25%;
+height:0;
+overflow:hidden;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.video-container iframe{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+}
+
+.price-box{
+background:var(--gradient);
+color:white;
+padding:50px;
+border-radius:20px;
+text-align:center;
+}
+
+.price{font-size:3rem;margin:20px 0;font-weight:bold;}
+
+footer{
+text-align:center;
+padding:30px;
+background:var(--dark);
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h1>Aprendé Inteligencia Artificial y Generá Ingresos en 30 Días</h1>
+<p>De cero a profesional usando herramientas reales del mercado.</p>
+
+<a href="#comprar" class="btn">Quiero el Curso Ahora</a>
+
+<div class="countdown">
+⏳ Oferta termina en: <span id="timer"></span>
+</div>
+</div>
+</section>
+
+<!-- BENEFICIOS -->
+<section>
+<h2 class="section-title">¿Qué vas a lograr?</h2>
+
+<div class="grid">
+<div class="card">
+<h3>💻 Crear servicios con IA</h3>
+<p>Aprende a vender automatizaciones y generación de contenido.</p>
+</div>
+
+<div class="card">
+<h3>🚀 Diferenciarte en el mercado</h3>
+<p>Domina herramientas que la mayoría todavía no sabe usar.</p>
+</div>
+
+<div class="card">
+<h3>💰 Monetizar tus habilidades</h3>
+<p>Convierte el conocimiento en ingresos reales.</p>
+</div>
+</div>
+</section>
+
+<!-- VIDEO -->
+<section>
+<h2 class="section-title">Mirá cómo funciona el curso</h2>
+
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+frameborder="0" allowfullscreen></iframe>
+</div>
+</section>
+
+<!-- PRECIO -->
+<section id="comprar">
+<div class="price-box">
+<h2>Acceso Completo</h2>
+<p class="price">$29.999 ARS</p>
+<p>Pago único - Acceso inmediato</p>
+
+<!-- BOTÓN MERCADOPAGO (PRACTICA) -->
+<a href="https://www.mercadopago.com.ar" class="btn">Pagar con MercadoPago</a>
+</div>
+</section>
+
+<footer>
+© 2026 Curso IA | Todos los derechos reservados
+</footer>
+
+<script>
+// Contador 24 horas
+let countDownDate = new Date().getTime() + (24 * 60 * 60 * 1000);
+
+let x = setInterval(function() {
+let now = new Date().getTime();
+let distance = countDownDate - now;
+
+let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("timer").innerHTML = hours + "h "
++ minutes + "m " + seconds + "s ";
+
+if (distance < 0) {
+clearInterval(x);
+document.getElementById("timer").innerHTML = "Oferta Finalizada";
+}
+}, 1000);
+</script>
+
+</body>
+</html>
